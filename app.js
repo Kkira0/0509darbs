@@ -7,7 +7,10 @@
       btn.addEventListener("click", loadJoke);
 async function loadJoke() {
       try {
+        setup.textContent = "";
+        punchline.textContent = "";
         statuss.textContent = "Lādē...";
+        
         const res = await fetch("https://v2.jokeapi.dev/joke/Programming?safe-mode");
         const data = await res.json();
 
