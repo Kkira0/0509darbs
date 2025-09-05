@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Joki</title>
+</head>
+</body>
+<div class="wrap">
+      <h1>Ielāde pēc pogas klikšķa</h1>
+      </p>
+
+      <div class="grid">
+        <section class="card" id="controlsCard">
+          <div class="controls">
+            <button id="btn">Ielādēt</button>
+          </div>
+<div class="output">
+            <div class="row">
+              <div class="label">Statuss</div>
+              <div class="status">
+                <span id="statusDot" class="dot"></span>
+                <span id="statusText">Gaidām klikšķi…</span>
+            </div>
+            </div>
+        <div class="row">
+    <div class="label">Rezultāts</div>
+    <div id="result" class="mono">(tukšs)</div>
+</div>
+<script>
+    const API_URL = "https://v2.jokeapi.dev/joke/Programming?safe-mode";
+    const btnA = document.getElementById("btn");
+
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const resultEl = document.getElementById("result");
+
+    function setLoading(isLoading) {
+        const buttons = [btnA];
+        buttons.forEach((b) => (b.disabled = isLoading));
+        if (isLoading) {
+          statusText.textContent = "Ielādē…";
+        } else {
+          statusText.textContent = "Gaidām klikšķi…";
+        }
+        statusDot.classList.remove("error");
+      }
+      
+
+    function setError(message){
+        statusDot.classList.add("error");
+        statusText.textContent = "Kļūda";
+        resultEl.textContent = message;
+    }
+
+    function showJoke(data){
+        const text = data.type === "single" ? data.joke : `${data.setup} — ${data.delivery}`;
+        statusText.textContent = "Gatavs";
+        resultEl.textContent = text;
+    }
+
+    async function loadWithAsyncAwait() {
+        setLoading(true);
+        try {
+          const res = await fetch(API_URL);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          showJoke(data);
+        } catch (err) {
+          setError("Kļūda (async/await): " + err.message);
+        } finally {
+          setLoading(false);
+        }
+
+        showCode(
+          `try {\n  const res = await fetch('${API_URL}');\n  if (!res.ok) throw new Error('HTTP ' + res.status);\n  const data = await res.json();\n  // attēlošana\n} catch (err) {\n  // kļūdu apstrāde\n}`
+        );
+    }
+
+    btnA.addEventListener("click", loadWithAsyncAwait);
+</script>
+</body>
+</html> 
