@@ -3,7 +3,6 @@
       const statuss = document.getElementById("status");
       const setup = document.getElementById("setup");
       const punchline = document.getElementById("punchline");
-      // statuss.textContent = "Lādē...";
 
       btn.addEventListener("click", loadJoke);
 async function loadJoke() {
