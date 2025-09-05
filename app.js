@@ -1,11 +1,14 @@
-async function loadJoke() {
-      const status = document.getElementById("status");
+
+      const btn = document.getElementById("btn");
+      const statuss = document.getElementById("status");
       const setup = document.getElementById("setup");
       const punchline = document.getElementById("punchline");
+      // statuss.textContent = "Lādē...";
 
-      status.textContent = "Lādē...";
-
+      btn.addEventListener("click", loadJoke);
+async function loadJoke() {
       try {
+        statuss.textContent = "Lādē...";
         const res = await fetch("https://v2.jokeapi.dev/joke/Programming?safe-mode");
         const data = await res.json();
 
@@ -17,9 +20,9 @@ async function loadJoke() {
           punchline.textContent = data.delivery;
         }
 
-        status.textContent = "Gatavs!";
+        statuss.textContent = "Gatavs!";
       } catch (e) {
-        status.textContent = "Kļūda: " + e.message;
+        statuss.textContent = "Kļūda: " + e.message;
         setup.textContent = "";
         punchline.textContent = "";
       }
